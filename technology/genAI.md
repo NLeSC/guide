@@ -12,7 +12,7 @@ A **model** is, in this context, a Large Language Model (LLM) that predicts the 
 
 ## Subscription vs Tokens
 
-To get started with agentic coding, you need access to an LLM. These often run in the cloud (local models are possible, but out of scope here), and you either pay for a subscription with a certain amount of usage, or you pay per token ("word") of input/output. Subscriptions are cheaper, but tie you into a certain ecosystem. Pay-by-token is more expensive, but gives you a lot of flexibility on which models to use.
+To get started with agentic coding, you need access to an LLM. These often run in the cloud (local models are possible, but out of scope here), and you either pay for a subscription with a certain amount of usage, or you pay per token ("word") of input/output. Subscriptions are cheaper, but tie you into a certain ecosystem. Pay-by-token is more expensive, but gives you a lot of flexibility on which models to use - some models are better in e.g. design, front-end work or agentic coding than others.
 
 Some vendors forbid using their subscription with other harnesses (e.g. using a Claude subscription with OpenCode instead of Claude Code).
 
