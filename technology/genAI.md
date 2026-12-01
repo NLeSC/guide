@@ -18,7 +18,7 @@ Some vendors forbid using their subscription with other harnesses (e.g. using a 
 
 ## Split Planning and Implementation
 
-Think of an AI coding agent as a fast, well-meaning junior colleague who commands your terminal. It tries eagerly to please you, and now and then it (very) confidently does the wrong thing. Before starting any work, take some time to spar with your agent about the problem at hand _until you have a shared understanding_. Pay close attention to unspecified boundary conditions where an LLM would need to start guessing. Write that plan to file somewhere, and use it as a guide for the implementation.
+Think of an AI coding agent as a fast, well-meaning junior colleague who commands your terminal. It tries eagerly to please you, and now and then it (very) confidently does the wrong thing. Before starting any work, take some time to spar with your agent about the problem at hand _until you have a shared understanding_. Pay close attention to unspecified boundary conditions where an LLM would need to start guessing. Write that plan to file somewhere, and use it as a guide for the implementation. You can also ask the agent to point out gaps in its own plan, or which good practices apply to the task at hand. Review those answers as critically as you would review its code.
 
 ## Model Size
 
@@ -92,7 +92,7 @@ In the end, you are responsible for any LLM output that you use. Treat AI-genera
 
 ## Copyright and Licenses
 
-The legal frameworks are not fully developed yet, but the indications are that LLM generated code is not copyrightable in the EU and US. This means that any license you apply to LLM generated code will have nothing to enforce. Keep your personal efforts separate from LLM generations, e.g. with separate git commits.
+The legal frameworks are not fully developed yet, but the indications are that LLM generated code is not copyrightable in the EU and US. This means that any license you apply to LLM generated code will have nothing to enforce. Keep your personal efforts separate from LLM generations, e.g. with separate git commits. For a lawyer's perspective, see the FSFE webinar [Copyrightability of LLM-generated code](https://vc.ngi-0.eu/playback/presentation/2.3/12a3e70f84993d6c6f90efcc90fd77ce261fae24-1793274258194).
 
 The code that the LLM creates _can_ be verbatim already licensed code. It is _your responsibility_ to not violate licenses of the original author. There is no mature tooling available yet that can reliably detect this. You can start with SCANOSS' (https://scanoss.com/) free public API (use via [scanoss.py](https://github.com/scanoss/scanoss.py)), but it has unspecified usage limits.
 
@@ -116,3 +116,21 @@ The code that the LLM creates _can_ be verbatim already licensed code. It is _yo
 - Niche frameworks and languages
 - Statistical reasoning — wrong tools/types, silent NA drops, off-by-one errors
 - Looks correct ≠ works correctly
+
+## Further Reading
+
+- [Good practices for coding with AI](https://southampton-rsg-training.github.io/coding-with-ai/4-good-practices.html), an episode of the [Coding with AI](https://southampton-rsg-training.github.io/coding-with-ai/) lesson
+- [RSE agent skills](https://github.com/fdiblen/rseng-agent-skills): instructions for agents on how to test, document, license, cite, package, release and review research software
+- [EU Guidelines on Responsible Use of Generative AI in Research](https://research-and-innovation.ec.europa.eu/document/download/2b6cf7e5-36ac-41cb-aab5-0d32050143dc_en?filename=ec_rtd_ai-guidelines.pdf)
+- [AI for Research: Governance and Infrastructure](https://doi.org/10.5281/zenodo.22076822)
+
+### Talks
+
+- [7 AI Terms You Need to Know](https://www.youtube.com/watch?v=VSFuqMh4hus), a short introduction to the vocabulary
+- [AI and the future of RSEs/ng](https://www.youtube.com/watch?v=OTG2ZvS9yyQ) by Stephan Druskat
+- [GenAI Training for RSEs](https://www.youtube.com/watch?v=TsCmD_LOYL8) by Toby Hodges
+- [Beyond Hype and Panic: RSEs Navigating the Next Five AI-Driven Years](https://www.youtube.com/watch?v=FU1OMERjfOE) by Sandra Gesing
+
+### AI Policies
+
+If you maintain a project that accepts contributions, consider adding an AI policy that states how contributors may use AI tools. See the Scientific Python [community considerations around AI](https://blog.scientific-python.org/scientific-python/community-considerations-around-ai/), and the policies of [SciPy](https://scipy.github.io/devdocs/dev/conduct/ai_policy.html), [xarray](https://docs.xarray.dev/en/latest/contribute/ai-policy.html) and [DuckDB](https://github.com/duckdb/duckdb/blob/main/AI_POLICY.md) for examples.
