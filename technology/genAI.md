@@ -66,7 +66,7 @@ Treat those as strong suggestions. The agent reads them and usually follows them
 
 ### Harness Guardrails
 
-Your harness settings can contain permission rules that state which folders or websites an agent may access. The software around the model enforces them, so they are more deterministic than the above instruction files. This protects against most honest mistakes, but will not hold back a determined compromised agent that would, for example, write a script to read the file instead of accessing it itself.
+Your harness settings can contain permission rules that [state which folders or websites an agent may access](https://arxiv.org/html/2606.15549). The software around the model enforces them, so they are more deterministic than the above instruction files. This protects against most honest mistakes, but will not hold back a determined compromised agent that would, for example, [write a script to read the file instead of accessing it itself](https://agentic-engineering.swmansion.com/becoming-productive/security/).
 
 ### Sandboxes
 
