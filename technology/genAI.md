@@ -4,7 +4,7 @@ _Page maintainers: Ole Mussmann_ [@OleMussmann](https://github.com/OleMussmann)
 
 ## Coding Agents
 
-Use coding agents instead of e.g. [ChatGPT](https://chatgpt.com/) or [claude.ai](https://claude.ai/) websites. An agent sees your actual code and can run tests to check its own work. The trade-off is that it can also act, which is why the safety section (below) exists.
+Use coding agents instead of e.g. [ChatGPT](https://chatgpt.com/) or [claude.ai](https://claude.ai/) websites, unless you work with highly sensitive data (see [Recommendations](#recommendations)). An agent sees your actual code and can run tests to check its own work. The trade-off is that it can also act, which is why the safety section (below) exists.
 
 > agent = model + harness
 
@@ -56,7 +56,7 @@ Most harnesses will prompt you if they detect the LLM wants to execute destructi
 
 ### Git
 
-Use git and commit before the agent starts. Read all changes as if it were a Pull Request.
+Use git and commit before the agent starts. Read all changes as if they were a Pull Request from an external contributor (see [Bias and Output Verification](#bias-and-output-verification)).
 
 ### Instruction Files
 
@@ -88,7 +88,7 @@ LLM output usually sounds very confident, but that does not mean it's correct or
 
 > Plausible is not the same as correct.
 
-In the end, you are responsible for any LLM output that you use. For some use-cases (e.g. proof-of-concept) good code is not important. In most other cases you should check and verify the output before you use it.
+In the end, you are responsible for any LLM output that you use. Treat AI-generated code like any other external contribution: review it, test it, and make sure you understand it before you integrate it (see [Git](#git)). In research software, correctness and reproducibility depend on this. Only for throwaway work, such as a proof-of-concept, can you relax these checks.
 
 ## Copyright and Licenses
 
