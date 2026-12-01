@@ -4,7 +4,7 @@ _Page maintainers: Ole Mussmann_ [@OleMussmann](https://github.com/OleMussmann)
 
 ## Coding Agents
 
-Use coding agents instead of e.g. [ChatGPT](https://chatgpt.com/) or [claude.ai](https://claude.ai/) website. An agent sees your actual code and can run tests to check its own work. The trade-off is that it can also act, which is why the safety section (below) exists.
+Use coding agents instead of e.g. [ChatGPT](https://chatgpt.com/) or [claude.ai](https://claude.ai/) websites. An agent sees your actual code and can run tests to check its own work. The trade-off is that it can also act, which is why the safety section (below) exists.
 
 > agent = model + harness
 
@@ -12,13 +12,13 @@ A **model** is, in this context, a Large Language Model (LLM) that predicts the 
 
 ## Subscription vs Tokens
 
-To get started with agentic coding, you need access to a LLM. Those run often in the cloud (local models are possible, but out of scope here), and you either pay for a subcription with a certain amount of usage, or you pay per token ("word") of input/output. Subscriptions are cheaper, but tie you into a certain ecosystem. Pay-by-token is more expensive, but gives you a lot of flexibility on which models to use.
+To get started with agentic coding, you need access to an LLM. These often run in the cloud (local models are possible, but out of scope here), and you either pay for a subscription with a certain amount of usage, or you pay per token ("word") of input/output. Subscriptions are cheaper, but tie you into a certain ecosystem. Pay-by-token is more expensive, but gives you a lot of flexibility on which models to use.
 
-Some vendors forbid using their subcription with other harnesses (e.g. using a Claude subscription with OpenCode instead of Claude Code).
+Some vendors forbid using their subscription with other harnesses (e.g. using a Claude subscription with OpenCode instead of Claude Code).
 
 ## Split Planning and Implementation
 
-Think of an AI coding agent as a fast, well-meaning junior colleague who command your terminal. It tries eagerly to please you, and now and then it (very) confidently does the wrong thing. Before starting any work, take some time to spar with your agent about the problem at hand _until you have a shared understanding_. Pay close attention to unspecified boundary conditions where a LLM would need to start guessing. Write that plan to file somewhere, and use it as a guide for the implementation.
+Think of an AI coding agent as a fast, well-meaning junior colleague who commands your terminal. It tries eagerly to please you, and now and then it (very) confidently does the wrong thing. Before starting any work, take some time to spar with your agent about the problem at hand _until you have a shared understanding_. Pay close attention to unspecified boundary conditions where an LLM would need to start guessing. Write that plan to file somewhere, and use it as a guide for the implementation.
 
 ## Model Size
 
@@ -28,8 +28,8 @@ LLMs come in all shapes and sizes. Heavier, "smarter" models are more expensive 
 
 For recommending best practices we should first have a rough idea about your risk profile. To simplify, we consider two data scenarios:
 
-1. Working with mildly sensitive data. This can could be API keys that you could rotate, if leaked accidentally. We take this as a baseline, even if you don't think you have any sensitive data in the project.
-2. Working with very sensitive data. This would be personally identifyable information, or anything that touches GDPR.
+1. Working with mildly sensitive data. This could be API keys that you could rotate, if leaked accidentally. We take this as a baseline, even if you don't think you have any sensitive data in the project.
+2. Working with very sensitive data. This would be personally identifiable information, or anything that touches GDPR.
 
 Furthermore, we assume two tiers of threats, honest mistakes and prompt injection.
 
@@ -44,11 +44,11 @@ The three aspects that make this dangerous are:
 
 - Access to sensitive data
 - Exposure to untrusted content (web pages, issues, emails, files)
-- A way to commuticate externally
+- A way to communicate externally
 
 If one of those three is removed, it gets much safer.
 
-### Countermeasures
+## Countermeasures
 
 ### Human Oversight
 
@@ -58,33 +58,33 @@ Most harnesses will prompt you if they detect the LLM wants to execute destructi
 
 Use git and commit before the agent starts. Read all changes as if it were a Pull Request.
 
-#### Instruction Files
+### Instruction Files
 
-Files like [AGENTS.md](https://agents.md/) and [CLAUDE.md](https://code.claude.com/docs/en/memory) can be used locally (a specific project) or globally (all projects on a specifig machine) to give additional instructions to any new agentic coding session. Those can contain information on how to work with a certain code-base (e.g. how to run tests, which coding standards to adhere to, etc.), but also instructions _not_ to read files, like `.env` or other files that could contain secrets.
+Files like [AGENTS.md](https://agents.md/) and [CLAUDE.md](https://code.claude.com/docs/en/memory) can be used locally (a specific project) or globally (all projects on a specific machine) to give additional instructions to any new agentic coding session. Those can contain information on how to work with a certain code-base (e.g. how to run tests, which coding standards to adhere to, etc.), but also instructions _not_ to read files, like `.env` or other files that could contain secrets.
 
 Treat those as strong suggestions. The agent reads them and usually follows them, but it can forget or misread them, and text it comes across elsewhere can talk it out of them.
 
-#### Harness Guardrails
+### Harness Guardrails
 
 Your harness settings can contain permission rules that state which folders or websites an agent may access. The software around the model enforces them, so they are more deterministic than the above instruction files. This protects against most honest mistakes, but will not hold back a determined compromised agent that would, for example, write a script to read the file instead of accessing it itself.
 
-#### Sandboxes
+### Sandboxes
 
 There are stricter ways to encapsulate agents called sandboxes. Some agents have one built in that you can switch on. These have various degrees of protection, but most try to allow-list internet access to only trusted pages that you need to supply, and try to prevent access to files outside the current working directory. They can be "in the way" quite a bit, depending on your workflow. Use them selectively until they mature further.
 
-For full isolation, the sandbox could be container or a virtual machine containing the code and the agent. Internet traffic would be filtered for malicious requests. All necessary secrets, like API keys, would be supplied as a placeholder and swapped out _outside_ the sandbox. This is rather complicated to set up correctly, and we don't have mature tooling yet to make this easy.
+For full isolation, the sandbox could be a container or a virtual machine containing the code and the agent. Internet traffic would be filtered for malicious requests. All necessary secrets, like API keys, would be supplied as a placeholder and swapped out _outside_ the sandbox. This is rather complicated to set up correctly, and we don't have mature tooling yet to make this easy.
 
 ### Recommendations
 
 Use both Instruction Files and Harness Guardrails for your everyday work with no- or mildly-sensitive data. Those should be able to protect you against most mistakes that agents can make. Try using built-in sandboxes and see if the added protection is worth the more complicated way of working.
 
-When working with highly sensitive data, _avoid_ agentic coding with direct access to that data. You can use LLMs to spar about architecture, or analyze pasted code snippets in, for example, the ChatGPT or claude.ai website. _Never paste real records, though, not even a few rows as an example_.You can also develop the code with synthetic data first, and then test it on the private data afterwards.
+When working with highly sensitive data, _avoid_ agentic coding with direct access to that data. You can use LLMs to spar about architecture, or analyze pasted code snippets in, for example, the ChatGPT or claude.ai website. _Never paste real records, though, not even a few rows as an example_. You can also develop the code with synthetic data first, and then test it on the private data afterwards.
 
-When you want an agent to work on a task autonomically, for example let it run overnight then make sure to run in a sandbox or even better in full isolation.
+When you want an agent to work on a task autonomously, for example overnight, make sure to run in a sandbox or even better in full isolation.
 
 ## Bias and Output Verification
 
-LLM output usually sounds very confident, but that does not mean it's correct or unbiased. The models are trained on biased real-world data, which can reenforce existing biases. Furthermore, if a model does not "know" the answer to a specific problem, it could make up something that sounds plausible. This is commonly called "hallucination" or more precise "confabulation" .
+LLM output usually sounds very confident, but that does not mean it's correct or unbiased. The models are trained on biased real-world data, which can reinforce existing biases. Furthermore, if a model does not "know" the answer to a specific problem, it could make up something that sounds plausible. This is commonly called "hallucination" or, more precisely, "confabulation".
 
 > Plausible is not the same as correct.
 
