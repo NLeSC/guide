@@ -74,6 +74,8 @@ There are stricter ways to encapsulate agents called sandboxes. Some agents have
 
 For full isolation, the sandbox could be a container or a virtual machine containing the code and the agent. Internet traffic would be filtered for malicious requests. All necessary secrets, like API keys, would be supplied as a placeholder and swapped out _outside_ the sandbox. This is rather complicated to set up correctly, and we don't have mature tooling yet to make this easy.
 
+An overview of current sandboxing options can be found at [Kudelski Security: Sandboxing AI Coding Agents](https://kudelskisecurity.com/research/sandboxing-coding-agents).
+
 ### Recommendations
 
 Use both Instruction Files and Harness Guardrails for your everyday work with no- or mildly-sensitive data. Those should be able to protect you against most mistakes that agents can make. Try using built-in sandboxes and see if the added protection is worth the more complicated way of working.
@@ -81,6 +83,8 @@ Use both Instruction Files and Harness Guardrails for your everyday work with no
 When working with highly sensitive data, _avoid_ agentic coding with direct access to that data. You can use LLMs to spar about architecture, or analyze pasted code snippets in, for example, the ChatGPT or claude.ai website. _Never paste real records, though, not even a few rows as an example_. You can also develop the code with synthetic data first, and then test it on the private data afterwards.
 
 When you want an agent to work on a task autonomously, for example overnight, make sure to run in a sandbox or even better in full isolation.
+
+Disclose your project's AI usage by adding an [AI declaration file](https://ai-declaration.org/).
 
 ## Bias and Output Verification
 
