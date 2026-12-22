@@ -7,3 +7,6 @@ verbose = "info"
 root_dir = "./"
 #preprocess = { command = "./preprocess-lychee.sh" }
 scheme = ["https", "http"]
+exclude = [
+    "https://www.npmjs.com/package/*"
+]
