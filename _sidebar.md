@@ -13,5 +13,6 @@
   - [UX - User Experience](/technology/user_experience.md)
   - [Datasets](/technology/datasets.md)
   - [Generative AI](/technology/genAI.md)
+  - [Green Computing](/technology/green.md)
 - [Contributing to this Guide](/CONTRIBUTING.md)
 - [Privacy](/privacy.md)

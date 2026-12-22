@@ -121,6 +121,12 @@ The code that the LLM creates _can_ be verbatim already licensed code. It is _yo
 - Statistical reasoning — wrong tools/types, silent NA drops, off-by-one errors
 - Looks correct ≠ works correctly
 
+### Environmental Impact
+
+The training and usage of Large Language Models consume enormous amounts of energy, producing CO2 and requiring water for cooling.
+Therefore, Generative AI has quickly become a significant contributor to environmental damage and the catastrophic climate change.
+The [Green Computing](./green.md) chapter provides an overview over guidelines and tools to estimate and minimize the environmental impact of LLMs.
+
 ## Further Reading
 
 - [Good practices for coding with AI](https://southampton-rsg-training.github.io/coding-with-ai/4-good-practices.html), an episode of the [Coding with AI](https://southampton-rsg-training.github.io/coding-with-ai/) lesson
