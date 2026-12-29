@@ -180,6 +180,9 @@ authors:
     family-names: Mussmann
     given-names: Ole
     orcid: "https://orcid.org/0000-0002-3803-4287"
+  - affiliation: "SIGS, Tsinghua University"
+    family-names: Chen
+    given-names: Junhao
 repository-code: "https://github.com/NLeSC/guide"
 abstract: >-
   This is a guide to software development and projects at
