@@ -102,24 +102,25 @@ The code that the LLM creates _can_ be verbatim already licensed code. It is _yo
 
 ## Strengths and Weaknesses
 
+Knowing which tasks suit coding agents and where they tend to fail saves time and keeps subtle defects out of research software.
+
 ### Well Suited
 
-- Sparring partner / pair programmer / junior dev
-- Prototyping and exploring unfamiliar territory
-- Automating repetitive or tedious tasks
-- Popular frameworks and languages (Python, tidyverse, SQL…)
-- Sifting through log files and stack traces
-- Learning about new-to-you technologies
-- Regex (genuinely very good at this)
+Coding agents work best as a sparring partner or pair programmer. Before writing code, talk through your design with the agent, ask it to flag edge cases, or compare alternative approaches, treating it like a quick junior colleague whose suggestions you still review critically. This also makes agents useful when you are learning a new technology: ask them to explain an unfamiliar library in terms of tools you already know, or walk through an existing module, and then verify key details against official documentation.
+
+They are also strong at prototyping and exploring unfamiliar territory. You can scaffold a proof of concept or wire up a minimal example against a new API in minutes; if that prototype grows into production research software, treat it like any other draft and review, refactor, and test it properly.
+
+For day-to-day maintenance, agents handle repetitive or mechanical work well, provided the acceptance criteria are clear. Writing boilerplate, migrating syntax across files, converting data formats, drafting initial test scaffolding, and building regular expressions are all reliable uses, as long as you check the result with tests and `git diff`. Expect the strongest results in mainstream languages and ecosystems with abundant public examples, such as Python, R (especially the tidyverse), SQL, and shell scripting. Agents are similarly effective at sifting through verbose build logs, CI output, and nested stack traces to narrow down a failure before you open a debugger.
 
 ### Dangerous Territory
 
-- Gigantic inputs — models have a limited attention span
-- Used as an oracle or on autopilot
-- Feature creep — it will enthusiastically build things you didn't ask for
-- Niche frameworks and languages
-- Statistical reasoning — wrong tools/types, silent NA drops, off-by-one errors
-- Looks correct ≠ works correctly
+Models have a limited effective attention span, even when they advertise large context windows. Feeding an entire repository or megabytes of logs into a single session degrades output quality. Keep tasks small and focused, pass only the files that matter, and start a fresh session when you move to a different problem.
+
+Never use an agent as an oracle or run it on autopilot across multi-file changes without checkpoints. Confident phrasing is not evidence of correctness, and agents are prone to feature creep: they will happily introduce extra abstractions, add dependencies, or refactor unrelated files you did not ask them to touch. State clear boundaries up front (what to change and what to leave alone), inspect every diff, and revert unrequested edits before committing.
+
+Be extra cautious in niche frameworks, specialist research libraries, or fast-moving APIs, where training data is sparse and models readily invent flags or mix incompatible versions. Supply the relevant documentation or local source code directly and verify everything in your actual environment.
+
+Statistical, numerical, and scientific code deserves particular scrutiny. Agents regularly choose inappropriate statistical tests, coerce data types silently, drop missing (`NA` or `NaN`) values without warning, or introduce off-by-one and indexing-convention errors. Test analytical code against synthetic datasets with known ground truth and deliberate edge cases rather than trusting that output which _looks_ right actually _works correctly_ (see [Bias and Output Verification](#bias-and-output-verification)). Clean formatting, plausible docstrings, and passing smoke tests can easily hide subtle logic bugs or weak assertions, so read both the implementation and its tests carefully.
 
 ## Further Reading
 
